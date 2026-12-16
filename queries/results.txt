@@ -1,0 +1,1330 @@
+### Q1. Is the cluster healthy?
+GET _cluster/health
+
+
+--- response ---
+{
+  "cluster_name": "docker-cluster",
+  "status": "green",
+  "timed_out": false,
+  "number_of_nodes": 1,
+  "number_of_data_nodes": 1,
+  "active_primary_shards": 36,
+  "active_shards": 36,
+  "relocating_shards": 0,
+  "initializing_shards": 0,
+  "unassigned_shards": 0,
+  "unassigned_primary_shards": 0,
+  "delayed_unassigned_shards": 0,
+  "number_of_pending_tasks": 0,
+  "number_of_in_flight_fetch": 0,
+  "task_max_waiting_in_queue_millis": 0,
+  "active_shards_percent_as_number": 100.0
+}
+
+### Q2. How many orders were loaded?
+GET orders/_count
+
+
+--- response ---
+{
+  "count": 5000,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  }
+}
+
+### Q3. What are the field types?
+GET orders/_mapping
+
+
+--- response ---
+{
+  "orders": {
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "category": {
+          "type": "keyword"
+        },
+        "city": {
+          "type": "keyword"
+        },
+        "customer_id": {
+          "type": "keyword"
+        },
+        "delivery_days": {
+          "type": "integer"
+        },
+        "discount_pct": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "geo_point"
+        },
+        "order_id": {
+          "type": "keyword"
+        },
+        "order_status": {
+          "type": "keyword"
+        },
+        "payment_method": {
+          "type": "keyword"
+        },
+        "product": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword"
+            }
+          }
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "state": {
+          "type": "keyword"
+        },
+        "total_amount": {
+          "type": "double"
+        },
+        "unit_price": {
+          "type": "float"
+        }
+      }
+    }
+  }
+}
+
+### Q4. The 5 most recent orders
+GET orders/_search
+{
+  "size": 5,
+  "sort": [{ "@timestamp": "desc" }]
+}
+
+--- response ---
+{
+  "took": 7,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 5000,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": [
+      {
+        "_index": "orders",
+        "_id": "ORD05000",
+        "_score": null,
+        "_source": {
+          "@timestamp": "2026-11-30T18:13:45.000Z",
+          "city": "Mumbai",
+          "product": "Wireless Earbuds",
+          "order_status": "Delivered",
+          "delivery_days": 7,
+          "unit_price": 2499.0,
+          "customer_id": "CUST0359",
+          "rating": 3,
+          "category": "Electronics",
+          "total_amount": 4498.2,
+          "payment_method": "Debit Card",
+          "location": {
+            "lon": 72.8777,
+            "lat": 19.076
+          },
+          "quantity": 3,
+          "order_id": "ORD05000",
+          "discount_pct": 40,
+          "state": "Maharashtra"
+        },
+        "sort": [
+          1796062425000
+        ]
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD04999",
+        "_score": null,
+        "_source": {
+          "@timestamp": "2026-11-30T17:17:12.000Z",
+          "city": "Pune",
+          "product": "Women Kurta",
+          "order_status": "Delivered",
+          "delivery_days": 3,
+          "unit_price": 1199.0,
+          "customer_id": "CUST0528",
+          "rating": 5,
+          "category": "Fashion",
+          "total_amount": 839.3,
+          "payment_method": "UPI",
+          "location": {
+            "lon": 73.8567,
+            "lat": 18.5204
+          },
+          "quantity": 1,
+          "order_id": "ORD04999",
+          "discount_pct": 30,
+          "state": "Maharashtra"
+        },
+        "sort": [
+          1796059032000
+        ]
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD04998",
+        "_score": null,
+        "_source": {
+          "@timestamp": "2026-11-30T16:26:58.000Z",
+          "city": "Hyderabad",
+          "product": "Android Smartphone",
+          "order_status": "Delivered",
+          "delivery_days": 1,
+          "unit_price": 14999.0,
+          "customer_id": "CUST0465",
+          "rating": 4,
+          "category": "Electronics",
+          "total_amount": 17998.8,
+          "payment_method": "UPI",
+          "location": {
+            "lon": 78.4867,
+            "lat": 17.385
+          },
+          "quantity": 2,
+          "order_id": "ORD04998",
+          "discount_pct": 40,
+          "state": "Telangana"
+        },
+        "sort": [
+          1796056018000
+        ]
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD04997",
+        "_score": null,
+        "_source": {
+          "@timestamp": "2026-11-30T16:18:43.000Z",
+          "city": "Chennai",
+          "product": "Smart Watch",
+          "order_status": "Delivered",
+          "delivery_days": 7,
+          "unit_price": 3999.0,
+          "customer_id": "CUST0245",
+          "rating": 5,
+          "category": "Electronics",
+          "total_amount": 2799.3,
+          "payment_method": "Credit Card",
+          "location": {
+            "lon": 80.2707,
+            "lat": 13.0827
+          },
+          "quantity": 1,
+          "order_id": "ORD04997",
+          "discount_pct": 30,
+          "state": "Tamil Nadu"
+        },
+        "sort": [
+          1796055523000
+        ]
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD04996",
+        "_score": null,
+        "_source": {
+          "@timestamp": "2026-11-30T16:16:50.000Z",
+          "city": "Hyderabad",
+          "product": "Mixer Grinder",
+          "order_status": "Delivered",
+          "delivery_days": 6,
+          "unit_price": 3299.0,
+          "customer_id": "CUST1374",
+          "rating": 2,
+          "category": "Home & Kitchen",
+          "total_amount": 2309.3,
+          "payment_method": "UPI",
+          "location": {
+            "lon": 78.4867,
+            "lat": 17.385
+          },
+          "quantity": 1,
+          "order_id": "ORD04996",
+          "discount_pct": 30,
+          "state": "Telangana"
+        },
+        "sort": [
+          1796055410000
+        ]
+      }
+    ]
+  }
+}
+
+### Q5. Full-text search: "match" analyses the text, so "shoes" finds "Running Shoes"
+GET orders/_search
+{
+  "size": 3,
+  "query": { "match": { "product": "shoes" } }
+}
+
+--- response ---
+{
+  "took": 7,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 262,
+      "relation": "eq"
+    },
+    "max_score": 3.0374796,
+    "hits": [
+      {
+        "_index": "orders",
+        "_id": "ORD02535",
+        "_score": 3.0374796,
+        "_source": {
+          "@timestamp": "2026-07-21T20:02:28.000Z",
+          "city": "Hyderabad",
+          "product": "Running Shoes",
+          "order_status": "Delivered",
+          "delivery_days": 3,
+          "unit_price": 2199.0,
+          "customer_id": "CUST0217",
+          "rating": 5,
+          "category": "Fashion",
+          "total_amount": 1979.1,
+          "payment_method": "UPI",
+          "location": {
+            "lon": 78.4867,
+            "lat": 17.385
+          },
+          "quantity": 1,
+          "order_id": "ORD02535",
+          "discount_pct": 10,
+          "state": "Telangana"
+        }
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD02540",
+        "_score": 3.0374796,
+        "_source": {
+          "@timestamp": "2026-07-22T05:31:07.000Z",
+          "city": "Mumbai",
+          "product": "Running Shoes",
+          "order_status": "Delivered",
+          "delivery_days": 3,
+          "unit_price": 2199.0,
+          "customer_id": "CUST0689",
+          "rating": 4,
+          "category": "Fashion",
+          "total_amount": 2199.0,
+          "payment_method": "Cash on Delivery",
+          "location": {
+            "lon": 72.8777,
+            "lat": 19.076
+          },
+          "quantity": 1,
+          "order_id": "ORD02540",
+          "discount_pct": 0,
+          "state": "Maharashtra"
+        }
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD02550",
+        "_score": 3.0374796,
+        "_source": {
+          "@timestamp": "2026-07-23T00:05:33.000Z",
+          "city": "Chennai",
+          "product": "Running Shoes",
+          "order_status": "Delivered",
+          "delivery_days": 7,
+          "unit_price": 2199.0,
+          "customer_id": "CUST0928",
+          "rating": 4,
+          "category": "Fashion",
+          "total_amount": 5937.3,
+          "payment_method": "UPI",
+          "location": {
+            "lon": 80.2707,
+            "lat": 13.0827
+          },
+          "quantity": 3,
+          "order_id": "ORD02550",
+          "discount_pct": 10,
+          "state": "Tamil Nadu"
+        }
+      }
+    ]
+  }
+}
+
+### Q6. Exact value: "term" on a keyword field
+GET orders/_search
+{
+  "size": 3,
+  "query": { "term": { "city": "Pune" } }
+}
+
+--- response ---
+{
+  "took": 2,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 471,
+      "relation": "eq"
+    },
+    "max_score": 2.3614738,
+    "hits": [
+      {
+        "_index": "orders",
+        "_id": "ORD02552",
+        "_score": 2.3614738,
+        "_source": {
+          "@timestamp": "2026-07-23T06:20:16.000Z",
+          "city": "Pune",
+          "product": "Running Shoes",
+          "order_status": "Delivered",
+          "delivery_days": 4,
+          "unit_price": 2199.0,
+          "customer_id": "CUST0062",
+          "rating": 4,
+          "category": "Fashion",
+          "total_amount": 2199.0,
+          "payment_method": "UPI",
+          "location": {
+            "lon": 73.8567,
+            "lat": 18.5204
+          },
+          "quantity": 1,
+          "order_id": "ORD02552",
+          "discount_pct": 0,
+          "state": "Maharashtra"
+        }
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD03428",
+        "_score": 2.3614738,
+        "_source": {
+          "@timestamp": "2026-09-20T08:29:14.000Z",
+          "city": "Pune",
+          "product": "Women Kurta",
+          "order_status": "Delivered",
+          "delivery_days": 3,
+          "unit_price": 1199.0,
+          "customer_id": "CUST0163",
+          "rating": 5,
+          "category": "Fashion",
+          "total_amount": 2038.3,
+          "payment_method": "Cash on Delivery",
+          "location": {
+            "lon": 73.8567,
+            "lat": 18.5204
+          },
+          "quantity": 2,
+          "order_id": "ORD03428",
+          "discount_pct": 15,
+          "state": "Maharashtra"
+        }
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD02586",
+        "_score": 2.3614738,
+        "_source": {
+          "@timestamp": "2026-07-25T18:31:54.000Z",
+          "city": "Pune",
+          "product": "Bedsheet Set",
+          "order_status": "Delivered",
+          "delivery_days": 6,
+          "unit_price": 1099.0,
+          "customer_id": "CUST0141",
+          "rating": 1,
+          "category": "Home & Kitchen",
+          "total_amount": 1868.3,
+          "payment_method": "Cash on Delivery",
+          "location": {
+            "lon": 73.8567,
+            "lat": 18.5204
+          },
+          "quantity": 2,
+          "order_id": "ORD02586",
+          "discount_pct": 15,
+          "state": "Maharashtra"
+        }
+      }
+    ]
+  }
+}
+
+### Q7. Typo-tolerant search
+GET orders/_search
+{
+  "size": 3,
+  "query": { "match": { "product": { "query": "wireles earbud", "fuzziness": "AUTO" } } }
+}
+
+--- response ---
+{
+  "took": 13,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 239,
+      "relation": "eq"
+    },
+    "max_score": 5.294552,
+    "hits": [
+      {
+        "_index": "orders",
+        "_id": "ORD03426",
+        "_score": 5.294552,
+        "_source": {
+          "@timestamp": "2026-09-20T06:32:15.000Z",
+          "city": "Mumbai",
+          "product": "Wireless Earbuds",
+          "order_status": "Delivered",
+          "delivery_days": 2,
+          "unit_price": 2499.0,
+          "customer_id": "CUST1265",
+          "rating": 4,
+          "category": "Electronics",
+          "total_amount": 7122.15,
+          "payment_method": "Credit Card",
+          "location": {
+            "lon": 72.8777,
+            "lat": 19.076
+          },
+          "quantity": 3,
+          "order_id": "ORD03426",
+          "discount_pct": 5,
+          "state": "Maharashtra"
+        }
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD05000",
+        "_score": 5.294552,
+        "_source": {
+          "@timestamp": "2026-11-30T18:13:45.000Z",
+          "city": "Mumbai",
+          "product": "Wireless Earbuds",
+          "order_status": "Delivered",
+          "delivery_days": 7,
+          "unit_price": 2499.0,
+          "customer_id": "CUST0359",
+          "rating": 3,
+          "category": "Electronics",
+          "total_amount": 4498.2,
+          "payment_method": "Debit Card",
+          "location": {
+            "lon": 72.8777,
+            "lat": 19.076
+          },
+          "quantity": 3,
+          "order_id": "ORD05000",
+          "discount_pct": 40,
+          "state": "Maharashtra"
+        }
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD02594",
+        "_score": 5.294552,
+        "_source": {
+          "@timestamp": "2026-07-26T08:07:46.000Z",
+          "city": "Pune",
+          "product": "Wireless Earbuds",
+          "order_status": "Delivered",
+          "delivery_days": 7,
+          "unit_price": 2499.0,
+          "customer_id": "CUST0776",
+          "rating": 4,
+          "category": "Electronics",
+          "total_amount": 9496.2,
+          "payment_method": "Credit Card",
+          "location": {
+            "lon": 73.8567,
+            "lat": 18.5204
+          },
+          "quantity": 4,
+          "order_id": "ORD02594",
+          "discount_pct": 5,
+          "state": "Maharashtra"
+        }
+      }
+    ]
+  }
+}
+
+### Q8. Combined conditions: big UPI orders for Electronics that were not cancelled
+GET orders/_search
+{
+  "size": 5,
+  "query": {
+    "bool": {
+      "filter": [
+        { "term": { "category": "Electronics" } },
+        { "term": { "payment_method": "UPI" } },
+        { "range": { "total_amount": { "gte": 20000 } } }
+      ],
+      "must_not": [{ "term": { "order_status": "Cancelled" } }]
+    }
+  },
+  "sort": [{ "total_amount": "desc" }]
+}
+
+--- response ---
+{
+  "took": 6,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 42,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": [
+      {
+        "_index": "orders",
+        "_id": "ORD00824",
+        "_score": null,
+        "_source": {
+          "@timestamp": "2026-03-09T06:48:30.000Z",
+          "city": "Hyderabad",
+          "product": "Android Smartphone",
+          "order_status": "Delivered",
+          "delivery_days": 4,
+          "unit_price": 14999.0,
+          "customer_id": "CUST1028",
+          "rating": 4,
+          "category": "Electronics",
+          "total_amount": 59996.0,
+          "payment_method": "UPI",
+          "location": {
+            "lon": 78.4867,
+            "lat": 17.385
+          },
+          "quantity": 4,
+          "order_id": "ORD00824",
+          "discount_pct": 0,
+          "state": "Telangana"
+        },
+        "sort": [
+          59996.0
+        ]
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD01174",
+        "_score": null,
+        "_source": {
+          "@timestamp": "2026-04-07T06:10:07.000Z",
+          "city": "Bengaluru",
+          "product": "Android Smartphone",
+          "order_status": "Delivered",
+          "delivery_days": 2,
+          "unit_price": 14999.0,
+          "customer_id": "CUST0184",
+          "rating": 5,
+          "category": "Electronics",
+          "total_amount": 59996.0,
+          "payment_method": "UPI",
+          "location": {
+            "lon": 77.5946,
+            "lat": 12.9716
+          },
+          "quantity": 4,
+          "order_id": "ORD01174",
+          "discount_pct": 0,
+          "state": "Karnataka"
+        },
+        "sort": [
+          59996.0
+        ]
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD03029",
+        "_score": null,
+        "_source": {
+          "@timestamp": "2026-08-25T02:38:06.000Z",
+          "city": "Hyderabad",
+          "product": "Android Smartphone",
+          "order_status": "Delivered",
+          "delivery_days": 7,
+          "unit_price": 14999.0,
+          "customer_id": "CUST0110",
+          "rating": 3,
+          "category": "Electronics",
+          "total_amount": 56996.2,
+          "payment_method": "UPI",
+          "location": {
+            "lon": 78.4867,
+            "lat": 17.385
+          },
+          "quantity": 4,
+          "order_id": "ORD03029",
+          "discount_pct": 5,
+          "state": "Telangana"
+        },
+        "sort": [
+          56996.2
+        ]
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD01869",
+        "_score": null,
+        "_source": {
+          "@timestamp": "2026-05-31T12:21:34.000Z",
+          "city": "Mumbai",
+          "product": "Android Smartphone",
+          "order_status": "Delivered",
+          "delivery_days": 5,
+          "unit_price": 14999.0,
+          "customer_id": "CUST0227",
+          "rating": 5,
+          "category": "Electronics",
+          "total_amount": 56996.2,
+          "payment_method": "UPI",
+          "location": {
+            "lon": 72.8777,
+            "lat": 19.076
+          },
+          "quantity": 4,
+          "order_id": "ORD01869",
+          "discount_pct": 5,
+          "state": "Maharashtra"
+        },
+        "sort": [
+          56996.2
+        ]
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD00521",
+        "_score": null,
+        "_source": {
+          "@timestamp": "2026-02-14T03:59:47.000Z",
+          "city": "Jaipur",
+          "product": "Android Smartphone",
+          "order_status": "Delivered",
+          "delivery_days": 1,
+          "unit_price": 14999.0,
+          "customer_id": "CUST0833",
+          "rating": 3,
+          "category": "Electronics",
+          "total_amount": 56996.2,
+          "payment_method": "UPI",
+          "location": {
+            "lon": 75.7873,
+            "lat": 26.9124
+          },
+          "quantity": 4,
+          "order_id": "ORD00521",
+          "discount_pct": 5,
+          "state": "Rajasthan"
+        },
+        "sort": [
+          56996.2
+        ]
+      }
+    ]
+  }
+}
+
+### Q9. Date range: festive season orders
+GET orders/_count
+{
+  "query": { "range": { "@timestamp": { "gte": "2026-10-01", "lt": "2026-12-01", "time_zone": "+05:30" } } }
+}
+
+--- response ---
+{
+  "count": 1403,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  }
+}
+
+### Q10. Geo search: orders within 200 km of Mumbai
+GET orders/_count
+{
+  "query": { "geo_distance": { "distance": "200km", "location": { "lat": 19.076, "lon": 72.8777 } } }
+}
+
+--- response ---
+{
+  "count": 1393,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  }
+}
+
+### Q11. Net revenue by category (cancelled and returned orders excluded)
+GET orders/_search
+{
+  "size": 0,
+  "query": { "bool": { "must_not": { "terms": { "order_status": ["Cancelled", "Returned"] } } } },
+  "aggs": {
+    "by_category": {
+      "terms": { "field": "category", "order": { "revenue": "desc" } },
+      "aggs": {
+        "revenue": { "sum": { "field": "total_amount" } },
+        "avg_order_value": { "avg": { "field": "total_amount" } }
+      }
+    }
+  }
+}
+
+--- response ---
+{
+  "took": 14,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 4415,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "by_category": {
+      "doc_count_error_upper_bound": 0,
+      "sum_other_doc_count": 0,
+      "buckets": [
+        {
+          "key": "Electronics",
+          "doc_count": 1157,
+          "revenue": {
+            "value": 7614460.3
+          },
+          "avg_order_value": {
+            "value": 6581.210285220397
+          }
+        },
+        {
+          "key": "Fashion",
+          "doc_count": 1300,
+          "revenue": {
+            "value": 2143412.05
+          },
+          "avg_order_value": {
+            "value": 1648.7785
+          }
+        },
+        {
+          "key": "Home & Kitchen",
+          "doc_count": 850,
+          "revenue": {
+            "value": 1452924.3
+          },
+          "avg_order_value": {
+            "value": 1709.322705882353
+          }
+        },
+        {
+          "key": "Beauty",
+          "doc_count": 659,
+          "revenue": {
+            "value": 756361.4
+          },
+          "avg_order_value": {
+            "value": 1147.7411229135053
+          }
+        },
+        {
+          "key": "Books",
+          "doc_count": 449,
+          "revenue": {
+            "value": 360477.8
+          },
+          "avg_order_value": {
+            "value": 802.8458797327394
+          }
+        }
+      ]
+    }
+  }
+}
+
+### Q12. Monthly sales trend with a running total
+GET orders/_search
+{
+  "size": 0,
+  "aggs": {
+    "per_month": {
+      "date_histogram": { "field": "@timestamp", "calendar_interval": "month", "time_zone": "+05:30" },
+      "aggs": {
+        "revenue": { "sum": { "field": "total_amount" } },
+        "running_total": { "cumulative_sum": { "buckets_path": "revenue" } }
+      }
+    }
+  }
+}
+
+--- response ---
+{
+  "took": 5,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 5000,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "per_month": {
+      "buckets": [
+        {
+          "key_as_string": "2026-01-01T00:00:00.000+05:30",
+          "key": 1767205800000,
+          "doc_count": 353,
+          "revenue": {
+            "value": 1105875.4
+          },
+          "running_total": {
+            "value": 1105875.4
+          }
+        },
+        {
+          "key_as_string": "2026-02-01T00:00:00.000+05:30",
+          "key": 1769884200000,
+          "doc_count": 354,
+          "revenue": {
+            "value": 1175516.0
+          },
+          "running_total": {
+            "value": 2281391.4
+          }
+        },
+        {
+          "key_as_string": "2026-03-01T00:00:00.000+05:30",
+          "key": 1772303400000,
+          "doc_count": 379,
+          "revenue": {
+            "value": 1073613.25
+          },
+          "running_total": {
+            "value": 3355004.65
+          }
+        },
+        {
+          "key_as_string": "2026-04-01T00:00:00.000+05:30",
+          "key": 1774981800000,
+          "doc_count": 382,
+          "revenue": {
+            "value": 1109981.7
+          },
+          "running_total": {
+            "value": 4464986.35
+          }
+        },
+        {
+          "key_as_string": "2026-05-01T00:00:00.000+05:30",
+          "key": 1777573800000,
+          "doc_count": 404,
+          "revenue": {
+            "value": 1291777.9
+          },
+          "running_total": {
+            "value": 5756764.25
+          }
+        },
+        {
+          "key_as_string": "2026-06-01T00:00:00.000+05:30",
+          "key": 1780252200000,
+          "doc_count": 361,
+          "revenue": {
+            "value": 1032213.0
+          },
+          "running_total": {
+            "value": 6788977.25
+          }
+        },
+        {
+          "key_as_string": "2026-07-01T00:00:00.000+05:30",
+          "key": 1782844200000,
+          "doc_count": 445,
+          "revenue": {
+            "value": 1407404.4
+          },
+          "running_total": {
+            "value": 8196381.65
+          }
+        },
+        {
+          "key_as_string": "2026-08-01T00:00:00.000+05:30",
+          "key": 1785522600000,
+          "doc_count": 445,
+          "revenue": {
+            "value": 1377015.15
+          },
+          "running_total": {
+            "value": 9573396.8
+          }
+        },
+        {
+          "key_as_string": "2026-09-01T00:00:00.000+05:30",
+          "key": 1788201000000,
+          "doc_count": 474,
+          "revenue": {
+            "value": 1290539.7
+          },
+          "running_total": {
+            "value": 10863936.5
+          }
+        },
+        {
+          "key_as_string": "2026-10-01T00:00:00.000+05:30",
+          "key": 1790793000000,
+          "doc_count": 710,
+          "revenue": {
+            "value": 1626143.4
+          },
+          "running_total": {
+            "value": 12490079.9
+          }
+        },
+        {
+          "key_as_string": "2026-11-01T00:00:00.000+05:30",
+          "key": 1793471400000,
+          "doc_count": 693,
+          "revenue": {
+            "value": 1707336.0
+          },
+          "running_total": {
+            "value": 14197415.9
+          }
+        }
+      ]
+    }
+  }
+}
+
+### Q13. Top 3 cities, and the best product in each
+GET orders/_search
+{
+  "size": 0,
+  "aggs": {
+    "top_cities": {
+      "terms": { "field": "city", "size": 3, "order": { "revenue": "desc" } },
+      "aggs": {
+        "revenue": { "sum": { "field": "total_amount" } },
+        "best_product": {
+          "terms": { "field": "product.keyword", "size": 1, "order": { "sales": "desc" } },
+          "aggs": { "sales": { "sum": { "field": "total_amount" } } }
+        }
+      }
+    }
+  }
+}
+
+--- response ---
+{
+  "took": 11,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 5000,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "top_cities": {
+      "doc_count_error_upper_bound": 0,
+      "sum_other_doc_count": 2483,
+      "buckets": [
+        {
+          "key": "Mumbai",
+          "doc_count": 922,
+          "revenue": {
+            "value": 2637649.1
+          },
+          "best_product": {
+            "doc_count_error_upper_bound": -1,
+            "sum_other_doc_count": 869,
+            "buckets": [
+              {
+                "key": "Android Smartphone",
+                "doc_count": 53,
+                "sales": {
+                  "value": 1058929.4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "Delhi",
+          "doc_count": 838,
+          "revenue": {
+            "value": 2271299.0
+          },
+          "best_product": {
+            "doc_count_error_upper_bound": -1,
+            "sum_other_doc_count": 795,
+            "buckets": [
+              {
+                "key": "Android Smartphone",
+                "doc_count": 43,
+                "sales": {
+                  "value": 806196.25
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "Bengaluru",
+          "doc_count": 757,
+          "revenue": {
+            "value": 2053777.3
+          },
+          "best_product": {
+            "doc_count_error_upper_bound": -1,
+            "sum_other_doc_count": 718,
+            "buckets": [
+              {
+                "key": "Android Smartphone",
+                "doc_count": 39,
+                "sales": {
+                  "value": 685454.3
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
+
+### Q14. Statistics, percentiles and unique customers
+GET orders/_search
+{
+  "size": 0,
+  "aggs": {
+    "order_value_stats": { "stats": { "field": "total_amount" } },
+    "order_value_percentiles": { "percentiles": { "field": "total_amount", "percents": [50, 90, 99] } },
+    "unique_customers": { "cardinality": { "field": "customer_id" } }
+  }
+}
+
+--- response ---
+{
+  "took": 32,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 5000,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "order_value_stats": {
+      "count": 5000,
+      "min": 209.4,
+      "max": 59996.0,
+      "avg": 2839.48318,
+      "sum": 14197415.9
+    },
+    "order_value_percentiles": {
+      "values": {
+        "50.0": 1309.829817251462,
+        "90.0": 5307.701026214879,
+        "99.0": 29716.76875
+      }
+    },
+    "unique_customers": {
+      "value": 1440
+    }
+  }
+}
+
+### Q15. Do slow deliveries get lower ratings?
+GET orders/_search
+{
+  "size": 0,
+  "query": { "exists": { "field": "rating" } },
+  "aggs": {
+    "by_delivery_days": {
+      "histogram": { "field": "delivery_days", "interval": 1 },
+      "aggs": { "avg_rating": { "avg": { "field": "rating" } } }
+    }
+  }
+}
+
+--- response ---
+{
+  "took": 5,
+  "timed_out": false,
+  "_shards": {
+    "total": 1,
+    "successful": 1,
+    "skipped": 0,
+    "failed": 0
+  },
+  "hits": {
+    "total": {
+      "value": 4092,
+      "relation": "eq"
+    },
+    "max_score": null,
+    "hits": []
+  },
+  "aggregations": {
+    "by_delivery_days": {
+      "buckets": [
+        {
+          "key": 1.0,
+          "doc_count": 599,
+          "avg_rating": {
+            "value": 4.193656093489149
+          }
+        },
+        {
+          "key": 2.0,
+          "doc_count": 572,
+          "avg_rating": {
+            "value": 4.236013986013986
+          }
+        },
+        {
+          "key": 3.0,
+          "doc_count": 607,
+          "avg_rating": {
+            "value": 4.210873146622735
+          }
+        },
+        {
+          "key": 4.0,
+          "doc_count": 606,
+          "avg_rating": {
+            "value": 4.103960396039604
+          }
+        },
+        {
+          "key": 5.0,
+          "doc_count": 553,
+          "avg_rating": {
+            "value": 3.3851717902350815
+          }
+        },
+        {
+          "key": 6.0,
+          "doc_count": 557,
+          "avg_rating": {
+            "value": 3.414721723518851
+          }
+        },
+        {
+          "key": 7.0,
+          "doc_count": 598,
+          "avg_rating": {
+            "value": 3.4130434782608696
+          }
+        }
+      ]
+    }
+  }
+}
+
+### Q16. The same kind of analysis in ES|QL, Elastic's piped query language
+POST _query?format=txt
+{
+  "query": "FROM orders | STATS orders = COUNT(*), revenue = SUM(total_amount) BY payment_method | SORT revenue DESC"
+}
+
+--- response ---
+    orders     |    revenue    | payment_method 
+---------------+---------------+----------------
+2227           |6395685.55     |UPI             
+996            |2703676.55     |Credit Card     
+782            |2236034.95     |Cash on Delivery
+710            |1990605.6      |Debit Card      
+285            |871413.25      |Net Banking     
+

@@ -1,0 +1,34 @@
+{
+  "index_patterns": ["orders*"],
+  "priority": 200,
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "@timestamp": { "type": "date" },
+        "order_id": { "type": "keyword" },
+        "customer_id": { "type": "keyword" },
+        "city": { "type": "keyword" },
+        "state": { "type": "keyword" },
+        "location": { "type": "geo_point" },
+        "category": { "type": "keyword" },
+        "product": {
+          "type": "text",
+          "fields": { "keyword": { "type": "keyword" } }
+        },
+        "quantity": { "type": "integer" },
+        "unit_price": { "type": "float" },
+        "discount_pct": { "type": "integer" },
+        "total_amount": { "type": "double" },
+        "payment_method": { "type": "keyword" },
+        "order_status": { "type": "keyword" },
+        "delivery_days": { "type": "integer" },
+        "rating": { "type": "integer" }
+      }
+    }
+  }
+}
