@@ -1,4 +1,4 @@
-"""Create the data view, ten Lens charts and the dashboard in Kibana.
+"""Create the data view, ten Lens charts, two filter controls and the dashboard.
 
 Writes kibana/dashboard.ndjson and imports it through Kibana's saved objects API.
 The same file can be imported by hand: Stack Management > Saved Objects > Import.
@@ -112,6 +112,24 @@ def charts():
     ]
 
 
+def controls():
+    """Dropdown filters shown above the charts, with the references they need."""
+    panels, references = {}, []
+    for order, (field, title) in enumerate([("category", "Category"), ("city", "City")]):
+        key = f"control-{field}"
+        panels[key] = {"type": "optionsListControl", "order": order, "width": "medium", "grow": True,
+                       "explicitInput": {"id": key, "fieldName": field, "title": title,
+                                         "selectedOptions": []}}
+        references.append({"type": "index-pattern", "id": DATA_VIEW,
+                           "name": f"controlGroup_{key}:optionsListDataView"})
+    group = {"chainingSystem": "HIERARCHICAL", "controlStyle": "oneLine",
+             "ignoreParentSettingsJSON": json.dumps(
+                 {"ignoreFilters": False, "ignoreQuery": False,
+                  "ignoreTimerange": False, "ignoreValidations": False}),
+             "panelsJSON": json.dumps(panels)}
+    return group, references
+
+
 def saved_objects():
     data_view = {
         "type": "index-pattern", "id": DATA_VIEW,
@@ -127,6 +145,7 @@ def saved_objects():
                        "gridData": {"x": x, "y": y, "w": w, "h": h, "i": key},
                        "embeddableConfig": {}})
         references.append({"type": "lens", "id": chart["id"], "name": f"{key}:panel_{key}"})
+    control_group, control_references = controls()
     objects.append({
         "type": "dashboard", "id": DASHBOARD,
         "coreMigrationVersion": "8.8.0", "typeMigrationVersion": "8.9.0",
@@ -134,6 +153,7 @@ def saved_objects():
             "title": "E-commerce Sales Overview",
             "description": "Synthetic Indian e-commerce orders, Jan to Nov 2026",
             "panelsJSON": json.dumps(panels),
+            "controlGroupInput": control_group,
             "optionsJSON": json.dumps({"useMargins": True, "syncColors": False,
                                        "hidePanelTitles": False}),
             "timeRestore": True,
@@ -142,7 +162,7 @@ def saved_objects():
             "kibanaSavedObjectMeta": {"searchSourceJSON": json.dumps(
                 {"query": {"language": "kuery", "query": ""}, "filter": []})},
         },
-        "references": references,
+        "references": references + control_references,
     })
     return objects
 

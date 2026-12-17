@@ -9,8 +9,8 @@ GET _cluster/health
   "timed_out": false,
   "number_of_nodes": 1,
   "number_of_data_nodes": 1,
-  "active_primary_shards": 36,
-  "active_shards": 36,
+  "active_primary_shards": 37,
+  "active_shards": 37,
   "relocating_shards": 0,
   "initializing_shards": 0,
   "unassigned_shards": 0,
@@ -114,7 +114,7 @@ GET orders/_search
 
 --- response ---
 {
-  "took": 7,
+  "took": 6,
   "timed_out": false,
   "_shards": {
     "total": 1,
@@ -134,25 +134,25 @@ GET orders/_search
         "_id": "ORD05000",
         "_score": null,
         "_source": {
-          "@timestamp": "2026-11-30T18:13:45.000Z",
-          "city": "Mumbai",
-          "product": "Wireless Earbuds",
-          "order_status": "Delivered",
-          "delivery_days": 7,
-          "unit_price": 2499.0,
-          "customer_id": "CUST0359",
           "rating": 3,
-          "category": "Electronics",
-          "total_amount": 4498.2,
+          "@timestamp": "2026-11-30T18:13:45.000Z",
+          "state": "Maharashtra",
+          "delivery_days": 7,
+          "customer_id": "CUST0359",
+          "discount_pct": 40,
           "payment_method": "Debit Card",
+          "unit_price": 2499.0,
+          "category": "Electronics",
           "location": {
             "lon": 72.8777,
             "lat": 19.076
           },
+          "product": "Wireless Earbuds",
+          "city": "Mumbai",
+          "order_status": "Delivered",
+          "total_amount": 4498.2,
           "quantity": 3,
-          "order_id": "ORD05000",
-          "discount_pct": 40,
-          "state": "Maharashtra"
+          "order_id": "ORD05000"
         },
         "sort": [
           1796062425000
@@ -163,25 +163,25 @@ GET orders/_search
         "_id": "ORD04999",
         "_score": null,
         "_source": {
-          "@timestamp": "2026-11-30T17:17:12.000Z",
-          "city": "Pune",
-          "product": "Women Kurta",
-          "order_status": "Delivered",
-          "delivery_days": 3,
-          "unit_price": 1199.0,
-          "customer_id": "CUST0528",
           "rating": 5,
-          "category": "Fashion",
-          "total_amount": 839.3,
+          "@timestamp": "2026-11-30T17:17:12.000Z",
+          "state": "Maharashtra",
+          "delivery_days": 3,
+          "customer_id": "CUST0528",
+          "discount_pct": 30,
           "payment_method": "UPI",
+          "unit_price": 1199.0,
+          "category": "Fashion",
           "location": {
             "lon": 73.8567,
             "lat": 18.5204
           },
+          "product": "Women Kurta",
+          "city": "Pune",
+          "order_status": "Delivered",
+          "total_amount": 839.3,
           "quantity": 1,
-          "order_id": "ORD04999",
-          "discount_pct": 30,
-          "state": "Maharashtra"
+          "order_id": "ORD04999"
         },
         "sort": [
           1796059032000
@@ -192,25 +192,25 @@ GET orders/_search
         "_id": "ORD04998",
         "_score": null,
         "_source": {
-          "@timestamp": "2026-11-30T16:26:58.000Z",
-          "city": "Hyderabad",
-          "product": "Android Smartphone",
-          "order_status": "Delivered",
-          "delivery_days": 1,
-          "unit_price": 14999.0,
-          "customer_id": "CUST0465",
           "rating": 4,
-          "category": "Electronics",
-          "total_amount": 17998.8,
+          "@timestamp": "2026-11-30T16:26:58.000Z",
+          "state": "Telangana",
+          "delivery_days": 1,
+          "customer_id": "CUST0465",
+          "discount_pct": 40,
           "payment_method": "UPI",
+          "unit_price": 14999.0,
+          "category": "Electronics",
           "location": {
             "lon": 78.4867,
             "lat": 17.385
           },
+          "product": "Android Smartphone",
+          "city": "Hyderabad",
+          "order_status": "Delivered",
+          "total_amount": 17998.8,
           "quantity": 2,
-          "order_id": "ORD04998",
-          "discount_pct": 40,
-          "state": "Telangana"
+          "order_id": "ORD04998"
         },
         "sort": [
           1796056018000
@@ -221,25 +221,25 @@ GET orders/_search
         "_id": "ORD04997",
         "_score": null,
         "_source": {
-          "@timestamp": "2026-11-30T16:18:43.000Z",
-          "city": "Chennai",
-          "product": "Smart Watch",
-          "order_status": "Delivered",
-          "delivery_days": 7,
-          "unit_price": 3999.0,
-          "customer_id": "CUST0245",
           "rating": 5,
-          "category": "Electronics",
-          "total_amount": 2799.3,
+          "@timestamp": "2026-11-30T16:18:43.000Z",
+          "state": "Tamil Nadu",
+          "delivery_days": 7,
+          "customer_id": "CUST0245",
+          "discount_pct": 30,
           "payment_method": "Credit Card",
+          "unit_price": 3999.0,
+          "category": "Electronics",
           "location": {
             "lon": 80.2707,
             "lat": 13.0827
           },
+          "product": "Smart Watch",
+          "city": "Chennai",
+          "order_status": "Delivered",
+          "total_amount": 2799.3,
           "quantity": 1,
-          "order_id": "ORD04997",
-          "discount_pct": 30,
-          "state": "Tamil Nadu"
+          "order_id": "ORD04997"
         },
         "sort": [
           1796055523000
@@ -250,25 +250,25 @@ GET orders/_search
         "_id": "ORD04996",
         "_score": null,
         "_source": {
-          "@timestamp": "2026-11-30T16:16:50.000Z",
-          "city": "Hyderabad",
-          "product": "Mixer Grinder",
-          "order_status": "Delivered",
-          "delivery_days": 6,
-          "unit_price": 3299.0,
-          "customer_id": "CUST1374",
           "rating": 2,
-          "category": "Home & Kitchen",
-          "total_amount": 2309.3,
+          "@timestamp": "2026-11-30T16:16:50.000Z",
+          "state": "Telangana",
+          "delivery_days": 6,
+          "customer_id": "CUST1374",
+          "discount_pct": 30,
           "payment_method": "UPI",
+          "unit_price": 3299.0,
+          "category": "Home & Kitchen",
           "location": {
             "lon": 78.4867,
             "lat": 17.385
           },
+          "product": "Mixer Grinder",
+          "city": "Hyderabad",
+          "order_status": "Delivered",
+          "total_amount": 2309.3,
           "quantity": 1,
-          "order_id": "ORD04996",
-          "discount_pct": 30,
-          "state": "Telangana"
+          "order_id": "ORD04996"
         },
         "sort": [
           1796055410000
@@ -287,7 +287,7 @@ GET orders/_search
 
 --- response ---
 {
-  "took": 7,
+  "took": 14,
   "timed_out": false,
   "_shards": {
     "total": 1,
@@ -304,80 +304,80 @@ GET orders/_search
     "hits": [
       {
         "_index": "orders",
-        "_id": "ORD02535",
+        "_id": "ORD00007",
         "_score": 3.0374796,
         "_source": {
-          "@timestamp": "2026-07-21T20:02:28.000Z",
-          "city": "Hyderabad",
-          "product": "Running Shoes",
-          "order_status": "Delivered",
-          "delivery_days": 3,
+          "rating": 4,
+          "@timestamp": "2026-01-01T08:48:59.000Z",
+          "state": "Delhi",
+          "delivery_days": 6,
+          "customer_id": "CUST0235",
+          "discount_pct": 15,
+          "payment_method": "UPI",
           "unit_price": 2199.0,
-          "customer_id": "CUST0217",
+          "category": "Fashion",
+          "location": {
+            "lon": 77.209,
+            "lat": 28.6139
+          },
+          "product": "Running Shoes",
+          "city": "Delhi",
+          "order_status": "Delivered",
+          "total_amount": 1869.15,
+          "quantity": 1,
+          "order_id": "ORD00007"
+        }
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD00357",
+        "_score": 3.0374796,
+        "_source": {
           "rating": 5,
-          "category": "Fashion",
-          "total_amount": 1979.1,
-          "payment_method": "UPI",
-          "location": {
-            "lon": 78.4867,
-            "lat": 17.385
-          },
-          "quantity": 1,
-          "order_id": "ORD02535",
-          "discount_pct": 10,
-          "state": "Telangana"
-        }
-      },
-      {
-        "_index": "orders",
-        "_id": "ORD02540",
-        "_score": 3.0374796,
-        "_source": {
-          "@timestamp": "2026-07-22T05:31:07.000Z",
-          "city": "Mumbai",
-          "product": "Running Shoes",
-          "order_status": "Delivered",
-          "delivery_days": 3,
-          "unit_price": 2199.0,
-          "customer_id": "CUST0689",
-          "rating": 4,
-          "category": "Fashion",
-          "total_amount": 2199.0,
-          "payment_method": "Cash on Delivery",
-          "location": {
-            "lon": 72.8777,
-            "lat": 19.076
-          },
-          "quantity": 1,
-          "order_id": "ORD02540",
-          "discount_pct": 0,
-          "state": "Maharashtra"
-        }
-      },
-      {
-        "_index": "orders",
-        "_id": "ORD02550",
-        "_score": 3.0374796,
-        "_source": {
-          "@timestamp": "2026-07-23T00:05:33.000Z",
-          "city": "Chennai",
-          "product": "Running Shoes",
-          "order_status": "Delivered",
+          "@timestamp": "2026-02-01T08:14:04.000Z",
+          "state": "Rajasthan",
           "delivery_days": 7,
+          "customer_id": "CUST0506",
+          "discount_pct": 0,
+          "payment_method": "Cash on Delivery",
           "unit_price": 2199.0,
-          "customer_id": "CUST0928",
-          "rating": 4,
           "category": "Fashion",
-          "total_amount": 5937.3,
-          "payment_method": "UPI",
           "location": {
-            "lon": 80.2707,
-            "lat": 13.0827
+            "lon": 75.7873,
+            "lat": 26.9124
           },
-          "quantity": 3,
-          "order_id": "ORD02550",
-          "discount_pct": 10,
-          "state": "Tamil Nadu"
+          "product": "Running Shoes",
+          "city": "Jaipur",
+          "order_status": "Delivered",
+          "total_amount": 2199.0,
+          "quantity": 1,
+          "order_id": "ORD00357"
+        }
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD00238",
+        "_score": 3.0374796,
+        "_source": {
+          "rating": 1,
+          "@timestamp": "2026-01-20T23:48:01.000Z",
+          "state": "Karnataka",
+          "delivery_days": 6,
+          "customer_id": "CUST0812",
+          "discount_pct": 15,
+          "payment_method": "UPI",
+          "unit_price": 2199.0,
+          "category": "Fashion",
+          "location": {
+            "lon": 77.5946,
+            "lat": 12.9716
+          },
+          "product": "Running Shoes",
+          "city": "Bengaluru",
+          "order_status": "Delivered",
+          "total_amount": 1869.15,
+          "quantity": 1,
+          "order_id": "ORD00238"
         }
       }
     ]
@@ -410,80 +410,80 @@ GET orders/_search
     "hits": [
       {
         "_index": "orders",
-        "_id": "ORD02552",
+        "_id": "ORD00098",
         "_score": 2.3614738,
         "_source": {
-          "@timestamp": "2026-07-23T06:20:16.000Z",
-          "city": "Pune",
-          "product": "Running Shoes",
-          "order_status": "Delivered",
-          "delivery_days": 4,
-          "unit_price": 2199.0,
-          "customer_id": "CUST0062",
-          "rating": 4,
-          "category": "Fashion",
-          "total_amount": 2199.0,
-          "payment_method": "UPI",
-          "location": {
-            "lon": 73.8567,
-            "lat": 18.5204
-          },
-          "quantity": 1,
-          "order_id": "ORD02552",
-          "discount_pct": 0,
-          "state": "Maharashtra"
-        }
-      },
-      {
-        "_index": "orders",
-        "_id": "ORD03428",
-        "_score": 2.3614738,
-        "_source": {
-          "@timestamp": "2026-09-20T08:29:14.000Z",
-          "city": "Pune",
-          "product": "Women Kurta",
-          "order_status": "Delivered",
-          "delivery_days": 3,
+          "rating": null,
+          "@timestamp": "2026-01-08T10:33:50.000Z",
+          "state": "Maharashtra",
+          "delivery_days": null,
+          "customer_id": "CUST0140",
+          "discount_pct": 5,
+          "payment_method": "Cash on Delivery",
           "unit_price": 1199.0,
-          "customer_id": "CUST0163",
-          "rating": 5,
           "category": "Fashion",
-          "total_amount": 2038.3,
-          "payment_method": "Cash on Delivery",
           "location": {
             "lon": 73.8567,
             "lat": 18.5204
           },
-          "quantity": 2,
-          "order_id": "ORD03428",
-          "discount_pct": 15,
-          "state": "Maharashtra"
+          "product": "Women Kurta",
+          "city": "Pune",
+          "order_status": "Cancelled",
+          "total_amount": 1139.05,
+          "quantity": 1,
+          "order_id": "ORD00098"
         }
       },
       {
         "_index": "orders",
-        "_id": "ORD02586",
+        "_id": "ORD00382",
         "_score": 2.3614738,
         "_source": {
-          "@timestamp": "2026-07-25T18:31:54.000Z",
-          "city": "Pune",
-          "product": "Bedsheet Set",
-          "order_status": "Delivered",
-          "delivery_days": 6,
-          "unit_price": 1099.0,
-          "customer_id": "CUST0141",
-          "rating": 1,
-          "category": "Home & Kitchen",
-          "total_amount": 1868.3,
-          "payment_method": "Cash on Delivery",
+          "rating": 4,
+          "@timestamp": "2026-02-03T18:57:39.000Z",
+          "state": "Maharashtra",
+          "delivery_days": 4,
+          "customer_id": "CUST1412",
+          "discount_pct": 0,
+          "payment_method": "UPI",
+          "unit_price": 599.0,
+          "category": "Fashion",
           "location": {
             "lon": 73.8567,
             "lat": 18.5204
           },
-          "quantity": 2,
-          "order_id": "ORD02586",
+          "product": "Leather Wallet",
+          "city": "Pune",
+          "order_status": "Delivered",
+          "total_amount": 599.0,
+          "quantity": 1,
+          "order_id": "ORD00382"
+        }
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD00426",
+        "_score": 2.3614738,
+        "_source": {
+          "rating": null,
+          "@timestamp": "2026-02-06T07:21:02.000Z",
+          "state": "Maharashtra",
+          "delivery_days": null,
+          "customer_id": "CUST0126",
           "discount_pct": 15,
-          "state": "Maharashtra"
+          "payment_method": "UPI",
+          "unit_price": 1199.0,
+          "category": "Fashion",
+          "location": {
+            "lon": 73.8567,
+            "lat": 18.5204
+          },
+          "product": "Women Kurta",
+          "city": "Pune",
+          "order_status": "Shipped",
+          "total_amount": 1019.15,
+          "quantity": 1,
+          "order_id": "ORD00426"
         }
       }
     ]
@@ -499,7 +499,7 @@ GET orders/_search
 
 --- response ---
 {
-  "took": 13,
+  "took": 14,
   "timed_out": false,
   "_shards": {
     "total": 1,
@@ -516,80 +516,80 @@ GET orders/_search
     "hits": [
       {
         "_index": "orders",
-        "_id": "ORD03426",
+        "_id": "ORD00037",
         "_score": 5.294552,
         "_source": {
-          "@timestamp": "2026-09-20T06:32:15.000Z",
-          "city": "Mumbai",
-          "product": "Wireless Earbuds",
-          "order_status": "Delivered",
-          "delivery_days": 2,
-          "unit_price": 2499.0,
-          "customer_id": "CUST1265",
           "rating": 4,
+          "@timestamp": "2026-01-04T01:40:48.000Z",
+          "state": "Maharashtra",
+          "delivery_days": 4,
+          "customer_id": "CUST0189",
+          "discount_pct": 0,
+          "payment_method": "UPI",
+          "unit_price": 2499.0,
           "category": "Electronics",
-          "total_amount": 7122.15,
-          "payment_method": "Credit Card",
           "location": {
             "lon": 72.8777,
             "lat": 19.076
           },
-          "quantity": 3,
-          "order_id": "ORD03426",
-          "discount_pct": 5,
-          "state": "Maharashtra"
+          "product": "Wireless Earbuds",
+          "city": "Mumbai",
+          "order_status": "Delivered",
+          "total_amount": 4998.0,
+          "quantity": 2,
+          "order_id": "ORD00037"
         }
       },
       {
         "_index": "orders",
-        "_id": "ORD05000",
+        "_id": "ORD00211",
         "_score": 5.294552,
         "_source": {
-          "@timestamp": "2026-11-30T18:13:45.000Z",
-          "city": "Mumbai",
-          "product": "Wireless Earbuds",
-          "order_status": "Delivered",
-          "delivery_days": 7,
-          "unit_price": 2499.0,
-          "customer_id": "CUST0359",
-          "rating": 3,
-          "category": "Electronics",
-          "total_amount": 4498.2,
+          "rating": 4,
+          "@timestamp": "2026-01-18T10:48:56.000Z",
+          "state": "Gujarat",
+          "delivery_days": 5,
+          "customer_id": "CUST0042",
+          "discount_pct": 0,
           "payment_method": "Debit Card",
+          "unit_price": 2499.0,
+          "category": "Electronics",
           "location": {
-            "lon": 72.8777,
-            "lat": 19.076
+            "lon": 72.5714,
+            "lat": 23.0225
           },
-          "quantity": 3,
-          "order_id": "ORD05000",
-          "discount_pct": 40,
-          "state": "Maharashtra"
+          "product": "Wireless Earbuds",
+          "city": "Ahmedabad",
+          "order_status": "Delivered",
+          "total_amount": 2499.0,
+          "quantity": 1,
+          "order_id": "ORD00211"
         }
       },
       {
         "_index": "orders",
-        "_id": "ORD02594",
+        "_id": "ORD00323",
         "_score": 5.294552,
         "_source": {
-          "@timestamp": "2026-07-26T08:07:46.000Z",
-          "city": "Pune",
-          "product": "Wireless Earbuds",
-          "order_status": "Delivered",
-          "delivery_days": 7,
-          "unit_price": 2499.0,
-          "customer_id": "CUST0776",
-          "rating": 4,
-          "category": "Electronics",
-          "total_amount": 9496.2,
+          "rating": 1,
+          "@timestamp": "2026-01-28T14:42:00.000Z",
+          "state": "Uttar Pradesh",
+          "delivery_days": 3,
+          "customer_id": "CUST0985",
+          "discount_pct": 0,
           "payment_method": "Credit Card",
+          "unit_price": 2499.0,
+          "category": "Electronics",
           "location": {
-            "lon": 73.8567,
-            "lat": 18.5204
+            "lon": 80.9462,
+            "lat": 26.8467
           },
-          "quantity": 4,
-          "order_id": "ORD02594",
-          "discount_pct": 5,
-          "state": "Maharashtra"
+          "product": "Wireless Earbuds",
+          "city": "Lucknow",
+          "order_status": "Delivered",
+          "total_amount": 4998.0,
+          "quantity": 2,
+          "order_id": "ORD00323"
         }
       }
     ]
@@ -615,7 +615,7 @@ GET orders/_search
 
 --- response ---
 {
-  "took": 6,
+  "took": 8,
   "timed_out": false,
   "_shards": {
     "total": 1,
@@ -632,57 +632,28 @@ GET orders/_search
     "hits": [
       {
         "_index": "orders",
-        "_id": "ORD00824",
-        "_score": null,
-        "_source": {
-          "@timestamp": "2026-03-09T06:48:30.000Z",
-          "city": "Hyderabad",
-          "product": "Android Smartphone",
-          "order_status": "Delivered",
-          "delivery_days": 4,
-          "unit_price": 14999.0,
-          "customer_id": "CUST1028",
-          "rating": 4,
-          "category": "Electronics",
-          "total_amount": 59996.0,
-          "payment_method": "UPI",
-          "location": {
-            "lon": 78.4867,
-            "lat": 17.385
-          },
-          "quantity": 4,
-          "order_id": "ORD00824",
-          "discount_pct": 0,
-          "state": "Telangana"
-        },
-        "sort": [
-          59996.0
-        ]
-      },
-      {
-        "_index": "orders",
         "_id": "ORD01174",
         "_score": null,
         "_source": {
-          "@timestamp": "2026-04-07T06:10:07.000Z",
-          "city": "Bengaluru",
-          "product": "Android Smartphone",
-          "order_status": "Delivered",
-          "delivery_days": 2,
-          "unit_price": 14999.0,
-          "customer_id": "CUST0184",
           "rating": 5,
-          "category": "Electronics",
-          "total_amount": 59996.0,
+          "@timestamp": "2026-04-07T06:10:07.000Z",
+          "state": "Karnataka",
+          "delivery_days": 2,
+          "customer_id": "CUST0184",
+          "discount_pct": 0,
           "payment_method": "UPI",
+          "unit_price": 14999.0,
+          "category": "Electronics",
           "location": {
             "lon": 77.5946,
             "lat": 12.9716
           },
+          "product": "Android Smartphone",
+          "city": "Bengaluru",
+          "order_status": "Delivered",
+          "total_amount": 59996.0,
           "quantity": 4,
-          "order_id": "ORD01174",
-          "discount_pct": 0,
-          "state": "Karnataka"
+          "order_id": "ORD01174"
         },
         "sort": [
           59996.0
@@ -690,28 +661,57 @@ GET orders/_search
       },
       {
         "_index": "orders",
-        "_id": "ORD03029",
+        "_id": "ORD00824",
         "_score": null,
         "_source": {
-          "@timestamp": "2026-08-25T02:38:06.000Z",
-          "city": "Hyderabad",
-          "product": "Android Smartphone",
-          "order_status": "Delivered",
-          "delivery_days": 7,
-          "unit_price": 14999.0,
-          "customer_id": "CUST0110",
-          "rating": 3,
-          "category": "Electronics",
-          "total_amount": 56996.2,
+          "rating": 4,
+          "@timestamp": "2026-03-09T06:48:30.000Z",
+          "state": "Telangana",
+          "delivery_days": 4,
+          "customer_id": "CUST1028",
+          "discount_pct": 0,
           "payment_method": "UPI",
+          "unit_price": 14999.0,
+          "category": "Electronics",
           "location": {
             "lon": 78.4867,
             "lat": 17.385
           },
+          "product": "Android Smartphone",
+          "city": "Hyderabad",
+          "order_status": "Delivered",
+          "total_amount": 59996.0,
           "quantity": 4,
-          "order_id": "ORD03029",
+          "order_id": "ORD00824"
+        },
+        "sort": [
+          59996.0
+        ]
+      },
+      {
+        "_index": "orders",
+        "_id": "ORD00521",
+        "_score": null,
+        "_source": {
+          "rating": 3,
+          "@timestamp": "2026-02-14T03:59:47.000Z",
+          "state": "Rajasthan",
+          "delivery_days": 1,
+          "customer_id": "CUST0833",
           "discount_pct": 5,
-          "state": "Telangana"
+          "payment_method": "UPI",
+          "unit_price": 14999.0,
+          "category": "Electronics",
+          "location": {
+            "lon": 75.7873,
+            "lat": 26.9124
+          },
+          "product": "Android Smartphone",
+          "city": "Jaipur",
+          "order_status": "Delivered",
+          "total_amount": 56996.2,
+          "quantity": 4,
+          "order_id": "ORD00521"
         },
         "sort": [
           56996.2
@@ -722,25 +722,25 @@ GET orders/_search
         "_id": "ORD01869",
         "_score": null,
         "_source": {
-          "@timestamp": "2026-05-31T12:21:34.000Z",
-          "city": "Mumbai",
-          "product": "Android Smartphone",
-          "order_status": "Delivered",
-          "delivery_days": 5,
-          "unit_price": 14999.0,
-          "customer_id": "CUST0227",
           "rating": 5,
-          "category": "Electronics",
-          "total_amount": 56996.2,
+          "@timestamp": "2026-05-31T12:21:34.000Z",
+          "state": "Maharashtra",
+          "delivery_days": 5,
+          "customer_id": "CUST0227",
+          "discount_pct": 5,
           "payment_method": "UPI",
+          "unit_price": 14999.0,
+          "category": "Electronics",
           "location": {
             "lon": 72.8777,
             "lat": 19.076
           },
+          "product": "Android Smartphone",
+          "city": "Mumbai",
+          "order_status": "Delivered",
+          "total_amount": 56996.2,
           "quantity": 4,
-          "order_id": "ORD01869",
-          "discount_pct": 5,
-          "state": "Maharashtra"
+          "order_id": "ORD01869"
         },
         "sort": [
           56996.2
@@ -748,28 +748,28 @@ GET orders/_search
       },
       {
         "_index": "orders",
-        "_id": "ORD00521",
+        "_id": "ORD03029",
         "_score": null,
         "_source": {
-          "@timestamp": "2026-02-14T03:59:47.000Z",
-          "city": "Jaipur",
-          "product": "Android Smartphone",
-          "order_status": "Delivered",
-          "delivery_days": 1,
-          "unit_price": 14999.0,
-          "customer_id": "CUST0833",
           "rating": 3,
-          "category": "Electronics",
-          "total_amount": 56996.2,
-          "payment_method": "UPI",
-          "location": {
-            "lon": 75.7873,
-            "lat": 26.9124
-          },
-          "quantity": 4,
-          "order_id": "ORD00521",
+          "@timestamp": "2026-08-25T02:38:06.000Z",
+          "state": "Telangana",
+          "delivery_days": 7,
+          "customer_id": "CUST0110",
           "discount_pct": 5,
-          "state": "Rajasthan"
+          "payment_method": "UPI",
+          "unit_price": 14999.0,
+          "category": "Electronics",
+          "location": {
+            "lon": 78.4867,
+            "lat": 17.385
+          },
+          "product": "Android Smartphone",
+          "city": "Hyderabad",
+          "order_status": "Delivered",
+          "total_amount": 56996.2,
+          "quantity": 4,
+          "order_id": "ORD03029"
         },
         "sort": [
           56996.2
@@ -831,7 +831,7 @@ GET orders/_search
 
 --- response ---
 {
-  "took": 14,
+  "took": 20,
   "timed_out": false,
   "_shards": {
     "total": 1,
@@ -924,7 +924,7 @@ GET orders/_search
 
 --- response ---
 {
-  "took": 5,
+  "took": 7,
   "timed_out": false,
   "_shards": {
     "total": 1,
@@ -1089,7 +1089,7 @@ GET orders/_search
 
 --- response ---
 {
-  "took": 11,
+  "took": 14,
   "timed_out": false,
   "_shards": {
     "total": 1,
@@ -1188,7 +1188,7 @@ GET orders/_search
 
 --- response ---
 {
-  "took": 32,
+  "took": 45,
   "timed_out": false,
   "_shards": {
     "total": 1,
@@ -1214,9 +1214,9 @@ GET orders/_search
     },
     "order_value_percentiles": {
       "values": {
-        "50.0": 1309.829817251462,
-        "90.0": 5307.701026214879,
-        "99.0": 29716.76875
+        "50.0": 1318.379751364605,
+        "90.0": 5422.792991463599,
+        "99.0": 29832.606986531988
       }
     },
     "unique_customers": {
@@ -1240,7 +1240,7 @@ GET orders/_search
 
 --- response ---
 {
-  "took": 5,
+  "took": 4,
   "timed_out": false,
   "_shards": {
     "total": 1,

@@ -5,6 +5,8 @@ Internship demo: Elasticsearch queries and a Kibana dashboard on a sample datase
 The dataset is **synthetic**: 5,000 made-up Indian e-commerce orders (January to
 November 2026), created by `data/generate_data.py`. Say so when you present it.
 
+![Kibana dashboard](docs/screenshots/dashboard.png)
+
 ## 1. How it fits together
 
 ```
@@ -19,6 +21,8 @@ data/orders.csv  -->  Logstash  -->  Elasticsearch  -->  Kibana
 | Logstash | Reads the CSV, converts types, sends to Elasticsearch | `logstash/pipeline/orders.conf` |
 | Kibana | Charts, dashboard, query console | `kibana/build_dashboard.py` |
 | Docker Compose | Starts all three together | `docker-compose.yml` |
+
+Versions: Elasticsearch, Logstash and Kibana 8.19.26 (set in `.env`).
 
 ## 2. Run it
 
@@ -81,6 +85,9 @@ Ideas worth understanding:
 | Order status by month | Stacked bar | How many orders are cancelled or returned? |
 | Top 10 products | Table | Which products matter most? |
 
+The **Category** and **City** dropdowns at the top filter every panel, and so
+does clicking a bar or a donut slice.
+
 Net revenue leaves out cancelled and returned orders. Total orders and average
 order value count every order.
 
@@ -107,19 +114,9 @@ Do this before you present, so you can do it live if asked.
 4. Click the vertical axis, choose **Sum**, field `total_amount`.
 5. Click **Save and return**, then **Save**.
 
-Then try **Controls > Add control** for `category` and `city`, which gives the
-dashboard dropdown filters. Clicking a bar or donut slice also filters every panel.
 
-## 5. Suggested 5-minute demo
 
-1. Show the architecture diagram above (30 seconds).
-2. Show `orders.conf`: input, filter, output (1 minute).
-3. In Dev Tools run Q5, Q8, Q11 and Q12 (1.5 minutes).
-4. Open the dashboard, state two or three findings, click a city to filter (1.5 minutes).
-5. Say what you would add for real use: security, more than one node, Filebeat
-   for live data, index lifecycle policies (30 seconds).
-
-## 6. Questions you may be asked
+## 5. Questions you may be asked
 
 - **What is an index, a document, a mapping?** A collection of documents; one
   JSON record; the field types.
@@ -131,7 +128,7 @@ dashboard dropdown filters. Clicking a bar or donut slice also filters every pan
   same order again overwrites it.
 - **ELK versus Elastic Stack?** Elastic Stack is ELK plus Beats and Elastic Agent.
 
-## 7. Troubleshooting
+## 6. Troubleshooting
 
 | Problem | Fix |
 |---|---|
@@ -141,7 +138,7 @@ dashboard dropdown filters. Clicking a bar or donut slice also filters every pan
 | Count stays below 5000 | `docker compose logs logstash` |
 | Port 9200 or 5601 is in use | Stop the other program, or change the left-hand port in `docker-compose.yml` (and the URL in the Python scripts) |
 
-## 8. Using a different dataset
+## 7. Using a different dataset
 
 Replace the CSV, then update the column list in `orders.conf`, the field types in
 `orders-template.json`, and the field names in the queries and dashboard script.
